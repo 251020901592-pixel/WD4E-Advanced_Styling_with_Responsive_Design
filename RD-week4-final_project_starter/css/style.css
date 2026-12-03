@@ -1,143 +1,100 @@
 body {
-    background-color: #dedede;
+  background-color: #dedede;
 }
 
 h1 {
-    text-align: center;
-    font-family:Arial, sans-serif;
-    font-size: 32px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 32px;
 }
 
 a {
-    color: #000;
-    text-decoration: none;
-    font-family:Arial, sans-serif;
+  color: #000000;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
 }
 
 p {
-   font-size: 25px;
-   font-family:Arial, sans-serif;
+  font-size: 25px;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
 
-img{
-  width:100%;
+img {
+  width: 100%;
 }
 
-
-p{
-  text-align:center;
+/* 4. Mobile-first: lưới 1 cột, khoảng cách 10px giữa các hàng và cột (không dùng media query) */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
-div img{
-    width:150px;
-    height: 150px;
-    display:block;
-    margin:auto;
-}
-
-div{
-  display: inline-block;
-  width: 24%;
-  margin: 5px;
+div {
+  display: block;
+  width: auto;
+  margin: 0;
   padding: 2px;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 
-main {
-    border: 5px #000 solid;
-    margin: 10px;
+div img {
+  width: 150px;
+  height: 150px;
+  display: block;
+  margin: auto;
 }
- */
-/* 
 
-.container {
-    display: grid;
-    grid-template-columns: 1fr;
-    justify-items: center;
+/* 5. Tablet: kích hoạt ở 772px */
+@media (min-width: 772px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  div img {
+    border-radius: 50%;
+  }
+
+  /* Con số cuối cùng chiếm cả 2 cột */
+  div:last-child {
+    grid-column: 1 / -1;
+  }
 }
- */
-/* img{
-    width: 200px;
-    height: 200px;
-    padding: 5px;
-} */
 
-/* .child {
-    position: relative;
-    display: inline-block;
-    border: 5px black solid;
-    margin: 5px;
-    border-radius: 5px;
-} */
+/* 6. Màn hình lớn: kích hoạt ở 992px (không dùng max-width) */
+@media (min-width: 992px) {
+  /* Xóa bo tròn khỏi tất cả hình ảnh */
+  div img {
+    border-radius: 0;
+  }
 
-/* 
+  /* Đặt lại con cuối của tablet nếu cần, và mỗi con thứ 3 chiếm cả 2 cột */
+  div:last-child {
+    grid-column: auto;
+  }
 
-.label {
-    display: none;
-    position: absolute;
-    top: 40%;
-    left: 40%;
-} */
-/* 
-.button {
-    display: inline-block;
-    border: 2px solid #000;
-    padding: 5px;
-    border-radius: 25px;
+  div:nth-child(3n) {
+    grid-column: 1 / -1;
+  }
 }
- */
-/* 
-.button:hover {
-    background-color:#fff;
-} */
 
-/* 
-footer {
-    display: flex;
-    justify-content: center;
-} */
+/* 7. Giảm chuyển động ưa thích: xóa hành vi cuộn */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  * {
+    scroll-behavior: auto;
+  }
+}
 
-/* 
-header {
-    border-radius: 5px;
-    border: 5px #000 solid;
-    margin: 10px;
-} */
+/* 8. Bảng màu tối (mặc định là sáng) */
+@media (prefers-color-scheme: dark) {
+  div {
+    background-color: #1a1a1a;
+    color: #fff59d;
+    border-color: #000000;
+  }
 
-/* 
-.label {
-    display: none;
-    position: absolute;
-    top: 40%;
-    left: 40%;
-} */
-/* 
-.child:hover .label {
-    display: block;
-} */
+  a {
+    color: #fff59d;
+  }
+}
