@@ -30,7 +30,7 @@ img {
   width: 100%;
 }
 
-/* 4. Mobile-first: lưới 1 cột, gap 10px, không dùng media query */
+/* 4. Mobile-first: lưới 1 cột, khoảng cách 10px giữa các hàng và cột */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -41,6 +41,7 @@ figure {
   margin: 0;
   padding: 8px;
   background-color: #ffffff;
+  color: #000000;
   border: 2px solid #333333;
   text-align: center;
 }
@@ -69,7 +70,6 @@ figcaption {
     border-radius: 50%;
   }
 
-  /* Con số cuối cùng chiếm cả 2 cột */
   figure:last-child {
     grid-column: 1 / -1;
   }
@@ -77,12 +77,10 @@ figcaption {
 
 /* 6. Màn hình lớn: kích hoạt ở 992px (không dùng max-width) */
 @media (min-width: 992px) {
-  /* Xóa bo tròn khỏi tất cả hình ảnh */
   figure img {
     border-radius: 0;
   }
 
-  /* Đặt lại con cuối của tablet và cho mỗi con thứ 3 chiếm cả 2 cột */
   figure:last-child {
     grid-column: auto;
   }
