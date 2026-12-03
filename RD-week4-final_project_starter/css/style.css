@@ -1,5 +1,11 @@
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: #dedede;
+  margin: 0;
+  padding: 10px;
 }
 
 h1 {
@@ -24,25 +30,33 @@ img {
   width: 100%;
 }
 
-/* 4. Mobile-first: lưới 1 cột, khoảng cách 10px giữa các hàng và cột (không dùng media query) */
+/* 4. Mobile-first: lưới 1 cột, gap 10px, không dùng media query */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
 }
 
-div {
-  display: block;
-  width: auto;
+figure {
   margin: 0;
-  padding: 2px;
+  padding: 8px;
+  background-color: #ffffff;
+  border: 2px solid #333333;
+  text-align: center;
 }
 
-div img {
+figure img {
   width: 150px;
   height: 150px;
   display: block;
-  margin: auto;
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
 }
 
 /* 5. Tablet: kích hoạt ở 772px */
@@ -51,12 +65,12 @@ div img {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  div img {
+  figure img {
     border-radius: 50%;
   }
 
   /* Con số cuối cùng chiếm cả 2 cột */
-  div:last-child {
+  figure:last-child {
     grid-column: 1 / -1;
   }
 }
@@ -64,34 +78,38 @@ div img {
 /* 6. Màn hình lớn: kích hoạt ở 992px (không dùng max-width) */
 @media (min-width: 992px) {
   /* Xóa bo tròn khỏi tất cả hình ảnh */
-  div img {
+  figure img {
     border-radius: 0;
   }
 
-  /* Đặt lại con cuối của tablet nếu cần, và mỗi con thứ 3 chiếm cả 2 cột */
-  div:last-child {
+  /* Đặt lại con cuối của tablet và cho mỗi con thứ 3 chiếm cả 2 cột */
+  figure:last-child {
     grid-column: auto;
   }
 
-  div:nth-child(3n) {
+  figure:nth-child(3n) {
     grid-column: 1 / -1;
   }
 }
 
 /* 7. Giảm chuyển động ưa thích: xóa hành vi cuộn */
 @media (prefers-reduced-motion: reduce) {
-  html,
-  * {
+  html {
     scroll-behavior: auto;
   }
 }
 
 /* 8. Bảng màu tối (mặc định là sáng) */
 @media (prefers-color-scheme: dark) {
-  div {
-    background-color: #1a1a1a;
+  body {
+    background-color: #121212;
     color: #fff59d;
-    border-color: #000000;
+  }
+
+  figure {
+    background-color: #1e1e1e;
+    color: #fff59d;
+    border: 2px solid #000000;
   }
 
   a {
